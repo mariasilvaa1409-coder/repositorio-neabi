@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositório NEABI/IEAA - PIBITI 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .font-acervo { font-family: 'Lora', serif; }
+        .bg-ufam { background-color: #004a1a; }
+        .tab-active { border-bottom: 3px solid #daa520; color: #daa520; font-weight: bold; }
+        .hidden-section { display: none; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .img-card:hover { transform: translateY(-5px); transition: 0.3s; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900">
+
+    <!-- NAVBAR -->
+    <nav class="bg-ufam text-white p-4 shadow-xl border-b-4 border-yellow-600 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center text-[10px] font-bold uppercase tracking-widest">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-green-900 font-bold shadow-sm">UFAM</div>
+                <span>NEABI / IEAA - HUMAITÁ</span>
+            </div>
+            <span class="hidden md:block">CURADORIA: XXXXXXX XXXXXXX</span>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD DE IMPACTO SOCIAL -->
+    <section class="bg-white border-b py-6 shadow-sm">
+        <div class="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="text-center border-r border-stone-100"><span class="block text-2xl font-bold text-green-800 tracking-tighter">1.492</span><span class="text-[9px] uppercase font-bold text-stone-400 tracking-tight">Espectadores</span></div>
+            <div class="text-center border-r border-stone-100"><span class="block text-2xl font-bold text-amber-600 tracking-tighter">512</span><span class="text-[9px] uppercase font-bold text-stone-400 tracking-tight">Trilhas Geradas</span></div>
+            <div class="text-center border-r border-stone-100"><span class="block text-2xl font-bold text-stone-700 tracking-tighter">32</span><span class="text-[9px] uppercase font-bold text-stone-400 tracking-tight">Territórios</span></div>
+            <div class="text-center"><span class="block text-2xl font-bold text-stone-700 tracking-tighter">1.205</span><span class="text-[9px] uppercase font-bold text-stone-400 tracking-tight">Itens no Acervo</span></div>
+        </div>
+    </section>
+
+    <main class="container mx-auto py-12 px-6">
+        
+        <!-- VITRINE INICIAL -->
+        <div id="vitrine" class="fade-in">
+            <header class="mb-12 border-l-4 border-green-800 pl-6">
+                <h2 class="font-acervo text-4xl italic text-stone-800 mb-2">Exploração do Acervo Interativo</h2>
+                <p class="text-stone-500 text-xs font-bold uppercase tracking-widest">Suporte Tecnológico à Lei 11.645/08 - Sul do Amazonas</p>
+                <p class="text-[10px] mt-2 text-stone-400 uppercase font-medium">Responsável Técnico: XXXXXXX XXXXXXX</p>
+            </header>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card Mura -->
+                <div class="bg-white rounded-2xl shadow-md border hover:shadow-2xl transition cursor-pointer group overflow-hidden" onclick="ver('mura')">
+                    <img src="https://i.pinimg.com" class="h-48 w-full object-cover">
+                    <div class="p-6">
+                        <span class="text-[9px] font-bold text-green-700 uppercase tracking-widest">Identidade</span>
+                        <h3 class="font-bold text-lg font-acervo italic mt-1 group-hover:text-green-800 transition">Grafismo e Resistência Mura</h3>
+                        <p class="text-xs text-stone-400 mt-2">Clique para ver o porquê e acessar o conteúdo completo.</p>
+                    </div>
+                </div>
+
+                <!-- Card Cartografia -->
+                <div class="bg-white rounded-2xl shadow-md border hover:shadow-2xl transition cursor-pointer group overflow-hidden" onclick="ver('cartografia')">
+                    <div class="h-48 bg-stone-100 flex items-center justify-center p-8">
+                        <img src="https://novacartografiasocial.com.br" class="w-32 group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[9px] font-bold text-blue-700 uppercase tracking-widest">Geopolítica</span>
+                        <h3 class="font-bold text-lg font-acervo italic mt-1 group-hover:text-blue-800 transition">Conflitos e Territórios</h3>
+                        <p class="text-xs text-stone-400 mt-2">Mapas sociais e documentação territorial.</p>
+                    </div>
+                </div>
+
+                <!-- Card Quilombo -->
+                <div class="bg-white rounded-2xl shadow-md border hover:shadow-2xl transition cursor-pointer group overflow-hidden" onclick="ver('neabi')">
+                    <img src="https://conaq.org.br" class="h-48 w-full object-cover">
+                    <div class="p-6">
+                        <span class="text-[9px] font-bold text-amber-700 uppercase tracking-widest">Tradição</span>
+                        <h3 class="font-bold text-lg font-acervo italic mt-1 group-hover:text-amber-800 transition">Saberes do Rio Madeira</h3>
+                        <p class="text-xs text-stone-400 mt-2">Memórias vivas e salvaguarda cultural regional.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA DE RECURSO EXPANDIDA -->
+        <section id="detalhe" class="hidden-section fade-in">
+            <button onclick="voltar()" class="mb-8 font-bold text-stone-400 hover:text-green-800 text-[10px] uppercase flex items-center gap-2">← Voltar ao Acervo</button>
+            
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 border">
+                <div class="mb-10">
+                    <h3 id="rec-titulo" class="font-acervo text-4xl text-green-900 italic mb-4"></h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 text-sm text-stone-600 border-l-4 border-yellow-500 pl-6 bg-yellow-50/30 py-4 mb-8">
+                        <div><strong>Por que esta ferramenta foi criada?</strong> <p id="rec-pq" class="mt-1"></p></div>
+                        <div><strong>Objetivo Pedagógico:</strong> <p id="rec-obj" class="mt-1 font-bold italic text-stone-800"></p></div>
+                    </div>
+                    
+                    <div class="flex gap-6 border-b text-[11px] font-bold uppercase tracking-widest text-stone-400 overflow-x-auto">
+                        <button id="tab-img" onclick="tab('img')" class="pb-3 tab-active whitespace-nowrap">Galeria Visual</button>
+                        <button id="tab-vid" onclick="tab('vid')" class="pb-3 whitespace-nowrap">Vídeos & Áudios</button>
+                        <button id="tab-art" onclick="tab('art')" class="pb-3 text-red-700 whitespace-nowrap font-black">Trilhas e Artigos</button>
+                    </div>
+                </div>
+
+                <!-- Conteúdo das Abas -->
+                <div id="cont-img" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+                <div id="cont-vid" class="hidden-section grid md:grid-cols-2 gap-6"></div>
+                <div id="cont-art" class="hidden-section space-y-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container mx-auto py-8 text-center text-[10px] text-stone-400 uppercase tracking-[0.2em]">
+        Curadoria Técnica: XXXXXXX XXXXXXX | NEABI IEAA UFAM © 2026
+    </footer>
+
+    <script>
+        const database = {
+            mura: {
+                titulo: "Identidade Ancestral e Grafismo Mura",
+                pq: "Para romper com o silenciamento das estéticas amazônicas nos currículos escolares e promover o protagonismo visual dos povos tradicionais de Humaitá.",
+                obj: "Instrumentalizar professores através da Etnomatemática e do estudo da pintura corporal como elemento de resistência e demarcação identitária.",
+                imgs: [
+                    "https://i.pinimg.com",
+                    "https://projetoseta.org.br",
+                    "https://tse2.mm.bing.net",
+                    "https://tse2.mm.bing.net"
+                ],
+                vids: [{t: "Vídeo: Grafismo e Resistência", u: "https://www.youtube.com"}],
+                arts: [
+                    {n: "Artigo: Identidade Ancestral e Resistência - Projeto SETA", l: "https://projetoseta.org.br"},
+                    {n: "Trilha Pedagógica Mura: Geometria e História (PDF)", l: "https://novacartografiasocial.com.br"}
+                ]
+            },
+            cartografia: {
+                titulo: "Nova Cartografia Social: Lutas e Mapas",
+                pq: "Proporcionar visibilidade política e jurídica às populações tradicionais diante de denúncias de invasões e conflitos ambientais no Sul do Amazonas.",
+                obj: "Fortalecer a autodeclaração e a proteção de territórios através de mapeamentos sociais sensíveis e participativos.",
+                imgs: [
+                    "http://novacartografiasocial.com.br",
+                    "http://novacartografiasocial.com.br",
+                    "https://amazoniareal.com.br"
+                ],
+                vids: [{t: "Apresentação: Cartografia Social e Direitos", u: "https://www.youtube.com"}],
+                arts: [
+                    {n: "Fascículos da Nova Cartografia Social - Acervo Completo", l: "http://novacartografiasocial.com.br"},
+                    {n: "Relatório: Conflitos e Territórios no Madeira", l: "http://novacartografiasocial.com.br"}
+                ]
+            },
+            neabi: {
+                titulo: "Saberes Quilombolas do Rio Madeira",
+                pq: "Combater a invisibilidade histórica das comunidades quilombolas da região, salvaguardando saberes que não constam nos livros didáticos.",
+                obj: "Preservar técnicas de manejo tradicionais e relatos orais de anciãos, servindo como base para a educação antirracista (Lei 11.645/08).",
+                imgs: [
+                    "https://conaq.org.br",
+                    "https://saude.ufam.edu.br",
+                    "https://amazoniareal.com.br"
+                ],
+                vids: [{t: "Documentário: Saberes Quilombolas", u: "https://www.youtube.com"}],
+                arts: [
+                    {n: "Educação das Relações Étnico-Raciais (Lei 11.645/08) - EDUA/UFAM", l: "https://edoc.ufam.edu.br"}
+                ]
+            }
+        };
+
+        function ver(id) {
+            const data = database[id];
+            document.getElementById('vitrine').classList.add('hidden-section');
+            document.getElementById('detalhe').classList.remove('hidden-section');
+            document.getElementById('rec-titulo').innerText = data.titulo;
+            document.getElementById('rec-pq').innerText = data.pq;
+            document.getElementById('rec-obj').innerText = data.obj;
+            
+            document.getElementById('cont-img').innerHTML = data.imgs.map(i => `<div class="h-40 border rounded-xl overflow-hidden shadow-sm img-card transition"><img src="${i}" class="w-full h-full object-cover"></div>`).join('');
+            document.getElementById('cont-vid').innerHTML = data.vids.map(v => `<div class="aspect-video border rounded-xl overflow-hidden shadow"><iframe src="${v.u}" class="w-full h-full" frameborder="0" allowfullscreen></iframe></div>`).join('');
+            document.getElementById('cont-art').innerHTML = data.arts.map(a => `<a href="${a.l}" target="_blank" class="block p-4 bg-stone-100 border rounded-xl hover:bg-stone-200 transition font-bold text-[11px] uppercase tracking-tighter shadow-sm">📄 ${a.n}</a>`).join('');
+            
+            tab('img');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function tab(t) {
+            ['img', 'vid', 'art'].forEach(x => {
+                document.getElementById('cont-'+x).classList.add('hidden-section');
+                document.getElementById('tab-'+x).classList.remove('tab-active');
+            });
+            document.getElementById('cont-'+t).classList.remove('hidden-section');
+            document.getElementById('tab-'+t).classList.add('tab-active');
+        }
+
+        function voltar() {
+            document.getElementById('detalhe').classList.add('hidden-section');
+            document.getElementById('vitrine').classList.remove('hidden-section');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
